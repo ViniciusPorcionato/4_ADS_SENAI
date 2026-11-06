@@ -6,19 +6,19 @@ export async function GET(request: Request) {
   const query = url.searchParams.get("query") || "";
   const extension = url.searchParams.get("extension") || "";
   if (extension && !["PNG", "JPEG", "GIF"].includes(extension))
-    return apiError("Invalid image extension.", 400);
+    return apiError("Formato de imagem inválido.", 400);
   try {
     const response = await backendFetch(
       `?${new URLSearchParams({ query, extension })}`,
     );
     if (!response.ok)
       return apiError(
-        "The image service could not complete the search. Please try again.",
+        "O serviço de imagens não conseguiu concluir a busca. Tente novamente.",
         response.status >= 500 ? 502 : response.status,
       );
     const data = await response.json();
     if (!Array.isArray(data))
-      return apiError("The image service returned an unexpected response.");
+      return apiError("O serviço de imagens retornou uma resposta inesperada.");
     return Response.json(
       data.map(
         (item: {
@@ -52,7 +52,7 @@ export async function GET(request: Request) {
     );
   } catch {
     return apiError(
-      "The image service is unavailable. Please try again when the server is online.",
+      "O serviço de imagens está indisponível. Tente novamente quando o servidor estiver disponível.",
       503,
     );
   }
@@ -60,12 +60,15 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   if (Number(request.headers.get("content-length")) > MAX_FILE_SIZE + 65536)
-    return apiError("File size must not exceed 4 MB.", 413);
+    return apiError("O arquivo deve ter no máximo 4 MB.", 413);
   let data: FormData;
   try {
     data = await request.formData();
   } catch {
-    return apiError("Invalid upload. Select a file and try again.", 400);
+    return apiError(
+      "Envio inválido. Selecione um arquivo e tente novamente.",
+      400,
+    );
   }
   const file = data.get("file");
   const name = String(data.get("name") || "").trim();
@@ -73,7 +76,7 @@ export async function POST(request: Request) {
   const details = validateDetails(name, tags);
   if (details.name || details.tags)
     return apiError(details.name || details.tags, 400);
-  if (!(file instanceof File)) return apiError("Please select a file.", 400);
+  if (!(file instanceof File)) return apiError("Selecione um arquivo.", 400);
   const validation = validateImage(file);
   if (validation) return apiError(validation, 400);
   const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
@@ -88,7 +91,10 @@ export async function POST(request: Request) {
             new TextDecoder().decode(bytes.slice(0, 6)),
           );
   if (!validSignature)
-    return apiError("The file contents do not match its image format.", 400);
+    return apiError(
+      "O conteúdo do arquivo não corresponde ao formato informado.",
+      400,
+    );
   const body = new FormData();
   body.set("name", name);
   body.set("file", file);
@@ -102,8 +108,8 @@ export async function POST(request: Request) {
     if (!response.ok)
       return apiError(
         response.status === 413
-          ? "File size exceeds the server limit."
-          : "The image could not be saved. Please try again.",
+          ? "O arquivo excede o limite permitido pelo servidor."
+          : "Não foi possível salvar a imagem. Tente novamente.",
         response.status >= 500 ? 502 : response.status,
       );
     const location = response.headers.get("location");
@@ -116,7 +122,7 @@ export async function POST(request: Request) {
     return Response.json({ id }, { status: 201 });
   } catch {
     return apiError(
-      "The image service is unavailable or timed out. Check the gallery before retrying.",
+      "O serviço de imagens está indisponível ou demorou a responder. Confira a galeria antes de tentar novamente.",
       503,
     );
   }

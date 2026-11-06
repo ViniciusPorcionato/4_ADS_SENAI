@@ -8,7 +8,12 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { demoImages, formatSize, type PartImage } from "@/lib/images";
+import {
+  demoImages,
+  formatDate,
+  formatSize,
+  type PartImage,
+} from "@/lib/images";
 import { Alert, Header, Icon } from "./ui";
 
 async function fetchImages(
@@ -22,7 +27,7 @@ async function fetchImages(
   );
   const result = await response.json();
   if (!response.ok)
-    throw new Error(result.error || "Images could not be loaded.");
+    throw new Error(result.error || "Não foi possível carregar as imagens.");
   return result;
 }
 
@@ -53,28 +58,28 @@ function ImageViewer({ item, close }: { item: PartImage; close: () => void }) {
         <div className="viewer-details">
           <strong>{item.name}</strong>
           <span>
-            Size: <b>{formatSize(item.size)}</b>
+            Tamanho: <b>{formatSize(item.size)}</b>
           </span>
           {dimensions && (
             <span>
-              Dimensions: <b>{dimensions}</b>
+              Dimensões: <b>{dimensions}</b>
             </span>
           )}
         </div>
         <div className="viewer-actions">
           <a
             href={item.url}
-            download={`${item.name}.${item.url.startsWith("/design/") ? "png" : item.extension.toLowerCase()}`}
+            download={`${item.name}.${item.extension.toLowerCase()}`}
             className="download-link"
           >
-            <span>Download image</span>
+            <span>Baixar imagem</span>
             <Icon name="download" />
           </a>
           <button
             type="button"
             className="viewer-close"
             onClick={close}
-            aria-label="Close image"
+            aria-label="Fechar imagem"
           >
             ×
           </button>
@@ -88,7 +93,8 @@ function ImageViewer({ item, close }: { item: PartImage; close: () => void }) {
       >
         {failed ? (
           <p role="alert">
-            This image could not be loaded. Close the viewer and try again.
+            Não foi possível carregar esta imagem. Feche a visualização e tente
+            novamente.
           </p>
         ) : (
           <Image
@@ -126,10 +132,10 @@ function ImageCard({
       <button
         className="thumbnail"
         onClick={open}
-        aria-label={`View ${item.name} full size`}
+        aria-label={`Ampliar imagem de ${item.name}`}
       >
         {failed ? (
-          <span className="image-unavailable">Image unavailable</span>
+          <span className="image-unavailable">Imagem indisponível</span>
         ) : (
           <Image
             src={item.url}
@@ -140,29 +146,31 @@ function ImageCard({
             onError={() => setFailed(true)}
           />
         )}
-        {fresh && <span className="new-badge">Newly published</span>}
+        {fresh && <span className="new-badge">Recém-cadastrada</span>}
         <span className="zoom-hint">
           <Icon name="zoom" />
-          Click to view full size
+          Clique para ampliar
         </span>
       </button>
       <div className="card-details">
         <h2>{item.name}</h2>
-        <div className="tags">
-          {item.tags?.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
+        {!!item.tags?.length && (
+          <div className="tags">
+            {item.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        )}
         <div className="card-rule" aria-hidden="true" />
         <div className="image-meta">
           <span>
-            Format: <b>{item.extension}</b>
+            Formato: <b>{item.extension}</b>
           </span>
           <span>
-            Size: <b>{formatSize(item.size)}</b>
+            Tamanho: <b>{formatSize(item.size)}</b>
           </span>
           <span>
-            Date: <b>{item.uploadDate}</b>
+            Data: <b>{formatDate(item.uploadDate)}</b>
           </span>
         </div>
       </div>
@@ -195,7 +203,9 @@ export function Gallery({
     } catch (err) {
       if (!controller.signal.aborted)
         setError(
-          err instanceof Error ? err.message : "Images could not be loaded.",
+          err instanceof Error
+            ? err.message
+            : "Não foi possível carregar as imagens.",
         );
     } finally {
       if (!controller.signal.aborted) setLoading(false);
@@ -212,7 +222,9 @@ export function Gallery({
       .catch((err) => {
         if (!controller.signal.aborted)
           setError(
-            err instanceof Error ? err.message : "Images could not be loaded.",
+            err instanceof Error
+              ? err.message
+              : "Não foi possível carregar as imagens.",
           );
       })
       .finally(() => {
@@ -251,24 +263,35 @@ export function Gallery({
     <>
       <Header />
       <main className="gallery-page">
-        <h1 className="sr-only">Industrial parts image gallery</h1>
+        <div className="catalog-heading">
+          <div>
+            <h1>Peças de informática e eletrônicos</h1>
+            <p>Componentes para montar, reparar e conectar.</p>
+          </div>
+          {!loading && !error && (
+            <span className="catalog-count">
+              {items.length}{" "}
+              {items.length === 1 ? "peça encontrada" : "peças encontradas"}
+            </span>
+          )}
+        </div>
         <form className="search-bar" role="search" onSubmit={search}>
           <div className="search-input">
             <Icon name="search" />
             <input
-              aria-label="Search by name or tag"
-              placeholder="Search by name or tag..."
+              aria-label="Buscar por nome ou palavra-chave"
+              placeholder="Buscar por nome ou palavra-chave..."
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
           <div className="extension-select">
             <select
-              aria-label="Image extension"
+              aria-label="Formato da imagem"
               value={extension}
               onChange={(event) => setExtension(event.target.value)}
             >
-              <option value="">Extension: All</option>
+              <option value="">Formato: todos</option>
               <option>PNG</option>
               <option>JPEG</option>
               <option>GIF</option>
@@ -276,19 +299,19 @@ export function Gallery({
             <Icon name="chevron" />
           </div>
           <button className="button navy" disabled={loading}>
-            {loading ? "Searching..." : "Search"}
+            {loading ? "Buscando..." : "Buscar"}
           </button>
         </form>
         {demo && (
           <aside className="demo-notice">
-            Design demo · Sample images from Figma.{" "}
-            <Link href="/Galeria">Open live gallery</Link>
+            Demonstração do catálogo · Imagens ilustrativas geradas por IA.{" "}
+            <Link href="/Galeria">Abrir catálogo da empresa</Link>
           </aside>
         )}
         {loading ? (
           <div className="empty-state" role="status">
-            <Icon name="spinner-blue" spin />
-            <p>Searching images...</p>
+            <Icon name="spinner-red" spin />
+            <p>Buscando imagens...</p>
           </div>
         ) : error ? (
           <div className="gallery-error">
@@ -302,10 +325,10 @@ export function Gallery({
                   void load(query, extension);
                 }}
               >
-                Try again
+                Tentar novamente
               </button>
               <Link href="/Galeria?demo=1" className="button secondary">
-                Explore design demo
+                Ver demonstração
               </Link>
             </div>
           </div>
@@ -331,11 +354,11 @@ export function Gallery({
               <Icon name="empty" />
             </div>
             <div>
-              <h2>No results found!</h2>
-              <p>Try adjusting your search terms or filters.</p>
+              <h2>Nenhuma peça encontrada</h2>
+              <p>Tente outro nome, palavra-chave ou formato de imagem.</p>
             </div>
             <Link href="/Formulario" className="text-link">
-              Publish a new image
+              Cadastrar uma peça
             </Link>
           </div>
         )}
@@ -343,9 +366,9 @@ export function Gallery({
           <div className="success-toast" role="status">
             <div>
               <Icon name="success" />
-              <strong>Image published successfully!</strong>
+              <strong>Peça cadastrada com sucesso!</strong>
               <button
-                aria-label="Dismiss notification"
+                aria-label="Fechar notificação"
                 onClick={() => setToast(false)}
               >
                 <Icon name="close" />

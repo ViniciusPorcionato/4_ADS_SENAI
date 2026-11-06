@@ -7,7 +7,7 @@ import { once } from "node:events";
 // Exercise the real Next.js route handlers against an isolated Spring-compatible
 // HTTP fixture. No user database or running application is modified.
 const fixture = await readFile(
-  new URL("../public/design/gear.png", import.meta.url),
+  new URL("../public/catalog/placa-mae-atx.jpg", import.meta.url),
 );
 let uploaded = false;
 let lastQuery;
@@ -26,10 +26,10 @@ const mock = createServer(async (request, response) => {
       request.headers["content-type"],
       /multipart\/form-data; boundary=/,
     );
-    assert.match(body, /name="name"\r\n\r\nTest gear/);
+    assert.match(body, /name="name"\r\n\r\nPlaca de teste/);
     assert.match(body, /name="tags"\r\n\r\ngear/);
     assert.match(body, /name="tags"\r\n\r\nsteel/);
-    assert.match(body, /name="file"; filename="gear.png"/);
+    assert.match(body, /name="file"; filename="placa-mae-atx.jpg"/);
     uploaded = true;
     response
       .writeHead(201, { Location: "http://localhost/v1/images/test-image" })
@@ -37,27 +37,25 @@ const mock = createServer(async (request, response) => {
     return;
   }
   if (url.pathname === "/v1/images/test-image") {
-    response.writeHead(200, { "Content-Type": "image/png" }).end(fixture);
+    response.writeHead(200, { "Content-Type": "image/jpeg" }).end(fixture);
     return;
   }
   lastQuery = url.searchParams;
-  response
-    .writeHead(200, { "Content-Type": "application/json" })
-    .end(
-      JSON.stringify(
-        uploaded
-          ? [
-              {
-                url: "http://localhost/v1/images/test-image",
-                name: "Test gear",
-                extension: "PNG",
-                size: fixture.length,
-                uploadDate: "2026-10-22",
-              },
-            ]
-          : [],
-      ),
-    );
+  response.writeHead(200, { "Content-Type": "application/json" }).end(
+    JSON.stringify(
+      uploaded
+        ? [
+            {
+              url: "http://localhost/v1/images/test-image",
+              name: "Placa de teste",
+              extension: "JPEG",
+              size: fixture.length,
+              uploadDate: "2026-10-22",
+            },
+          ]
+        : [],
+    ),
+  );
 });
 mock.listen(0, "127.0.0.1");
 await once(mock, "listening");
@@ -113,7 +111,7 @@ try {
     400,
   );
   const forged = new FormData();
-  forged.set("name", "Test gear");
+  forged.set("name", "Placa de teste");
   forged.set("tags", "gear");
   forged.set(
     "file",
@@ -126,7 +124,7 @@ try {
     400,
   );
   const oversize = new FormData();
-  oversize.set("name", "Test gear");
+  oversize.set("name", "Placa de teste");
   oversize.set("tags", "gear");
   oversize.set(
     "file",
@@ -139,9 +137,13 @@ try {
   });
   assert.ok([400, 413].includes(rejected.status));
   const valid = new FormData();
-  valid.set("name", "Test gear");
+  valid.set("name", "Placa de teste");
   valid.set("tags", "gear, steel");
-  valid.set("file", new Blob([fixture], { type: "image/png" }), "gear.png");
+  valid.set(
+    "file",
+    new Blob([fixture], { type: "image/jpeg" }),
+    "placa-mae-atx.jpg",
+  );
   const saved = await fetch(`${base}/api/images`, {
     method: "POST",
     body: valid,
@@ -151,9 +153,9 @@ try {
   assert.ok(uploaded);
   const list = await (await fetch(`${base}/api/images`)).json();
   assert.equal(list[0].url, "/api/images/test-image");
-  assert.equal(list[0].name, "Test gear");
+  assert.equal(list[0].name, "Placa de teste");
   const image = await fetch(`${base}${list[0].url}`);
-  assert.equal(image.headers.get("content-type"), "image/png");
+  assert.equal(image.headers.get("content-type"), "image/jpeg");
   assert.deepEqual(Buffer.from(await image.arrayBuffer()), fixture);
   upstreamStatus = 500;
   assert.equal((await fetch(`${base}/api/images`)).status, 502);

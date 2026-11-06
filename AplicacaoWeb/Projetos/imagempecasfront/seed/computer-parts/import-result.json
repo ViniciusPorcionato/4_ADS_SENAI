@@ -1,0 +1,167 @@
+{
+  "verifiedAt": "2026-11-06T00:09:22.615Z",
+  "created": 20,
+  "verifiedCount": 20,
+  "records": [
+    {
+      "id": "316630e3-a36b-4177-9ec6-a8da208259c9",
+      "name": "Placa-mãe ATX",
+      "file": "placa-mae-atx.jpg",
+      "size": 444510,
+      "sha256": "86109252304976cba38d09c1e44bb6a0085ab0bda7a043c4d5be78cb5299f84d",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "c37d038c-f5f1-43fd-a537-c60984b8a4b1",
+      "name": "Placa de vídeo dedicada",
+      "file": "placa-video.jpg",
+      "size": 362146,
+      "sha256": "39f449777141d8d193b00a87eb7bb83380703e66e24b49c890ba547675d2612f",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "4bf537e4-ddb0-4945-93a8-b7e627aa1928",
+      "name": "Processador para desktop",
+      "file": "processador.jpg",
+      "size": 284739,
+      "sha256": "eafeb5361339691404f59656be01a1ddb3757dd79f8638fe64139d6f5e4bd8a9",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "7922d74b-4625-4d2f-a1f4-40ea4682157c",
+      "name": "Kit de memória RAM para desktop",
+      "file": "memoria-ram.jpg",
+      "size": 243215,
+      "sha256": "bb79d63f54990e4a0850a815f88d5abddcd2aa09e50ddd986e30ae2fe018effb",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "02b35ce8-006b-4fd8-9388-3ecbb559f3dd",
+      "name": "SSD NVMe M.2",
+      "file": "ssd-nvme.jpg",
+      "size": 268010,
+      "sha256": "882cd9ae011aebd85ebb2c54a2ce17104c6038d2ac3dc4a3316c39496d072feb",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "d553d135-f5e1-41de-a7f2-3ee414ed1ad0",
+      "name": "SSD SATA de 2,5 polegadas",
+      "file": "ssd-sata.jpg",
+      "size": 245275,
+      "sha256": "7c58e743be6ea8c4110c0cf2b04e60ce0d73226d4ddf6fe52c96105ac9d1a8e5",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "119b2992-120e-4690-8bdc-bb03f8c3fe08",
+      "name": "Disco rígido para desktop",
+      "file": "disco-rigido.jpg",
+      "size": 244375,
+      "sha256": "a4cb85f5393f0656ff570c33644cc2c93403b72148699c8806aa82989f85889b",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "341ef009-c457-4ad0-b5ca-b6dc93892236",
+      "name": "Fonte de alimentação modular",
+      "file": "fonte-alimentacao.jpg",
+      "size": 355799,
+      "sha256": "4b90005cc9c8becb09581fc427b24ac00ece5410d6801064fe9914d3b86a3b12",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "815b9f0a-4472-4804-85e2-d4c2b2c4334b",
+      "name": "Cooler de processador tipo torre",
+      "file": "cooler-torre.jpg",
+      "size": 266979,
+      "sha256": "c9140f1460170b6793f09504f7912571befdbe67c32120f35d1951da7cc3bdd3",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "ba188eb2-a026-4b17-b3e5-a0666034de26",
+      "name": "Kit de refrigeração líquida",
+      "file": "watercooler.jpg",
+      "size": 264562,
+      "sha256": "c114f5f5e887f5f8e3a35a822aec98fbbc85f86f01e73aae7c130b233a06eae5",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "c70bfa91-9345-48ac-929d-d84cbd4c2ce8",
+      "name": "Ventoinha para gabinete",
+      "file": "ventoinha-gabinete.jpg",
+      "size": 270139,
+      "sha256": "4f8fb99971984a7293e8cb4168e13014ced3f8ceb4672e5ae096c1ab68d9c4a9",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "7fc7dd0e-a94c-492d-9099-7f357a7bae79",
+      "name": "Placa de rede Ethernet PCI Express",
+      "file": "placa-rede.jpg",
+      "size": 288246,
+      "sha256": "4f6487104947106fd661884bac12d11c62a50af40c0e4923b45cda1d448867b7",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "148c785e-64c7-4dd4-86a5-0b9bdf842a57",
+      "name": "Placa Wi-Fi com antenas",
+      "file": "placa-wifi.jpg",
+      "size": 190698,
+      "sha256": "4b058d307c88533bbd84406b626ea9401e5f29ea79476c1303cc85c93501656b",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "4163b3b4-3038-4e2c-b5d9-dff9cfc26ac9",
+      "name": "Placa de som PCI Express",
+      "file": "placa-som.jpg",
+      "size": 332379,
+      "sha256": "34c61fbbcb05c7fb56723fc4e0cb288f6225459311cab2981a06b19a9d6e3d87",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "073a7f08-179c-44ca-a504-155f9b3f99ca",
+      "name": "Cabo de dados SATA",
+      "file": "cabo-sata.jpg",
+      "size": 164587,
+      "sha256": "72d5e878b1079dc82e9a8360d0512ba45cdba039c7f10815e7950245225a5193",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "b46c5326-d730-4b57-b14e-457ab6f4772c",
+      "name": "Hub USB-C com múltiplas conexões",
+      "file": "hub-usbc.jpg",
+      "size": 213195,
+      "sha256": "e651b0fb7efe75fd46a251433047192498cbf567a4da68dd620ddc34fd636d05",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "d73860ae-1a02-4910-8ff8-e475c33aab0f",
+      "name": "Bateria interna para notebook",
+      "file": "bateria-notebook.jpg",
+      "size": 172533,
+      "sha256": "df8fad92de86e1fa12da0c98f508479bd4023afa9334af37651c2ea2d705a246",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "e391d607-3c99-45bd-b7ab-de4911658741",
+      "name": "Placa de desenvolvimento eletrônico",
+      "file": "placa-microcontrolador.jpg",
+      "size": 324616,
+      "sha256": "7c4f528a970e5e3cae565074ddb3559b1494643a2d84845274f51aa596b8a7f8",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "eb50d8f3-39b5-433a-9743-e454a958f8f5",
+      "name": "Dissipador de calor de alumínio",
+      "file": "dissipador-aluminio.jpg",
+      "size": 260459,
+      "sha256": "fa6be834614d95dc775812eaadfb67c63f477cc30a0e0d4841f105475c1d5deb",
+      "uploadDate": "2026-11-05"
+    },
+    {
+      "id": "bafc6327-dc30-44b8-93fb-4f5278066c42",
+      "name": "Painel de tela para notebook",
+      "file": "tela-notebook.jpg",
+      "size": 148635,
+      "sha256": "6120a48c4be273e20ca9d4f654c8e1353c1760b48f436bc59d28a390b23438c5",
+      "uploadDate": "2026-11-05"
+    }
+  ]
+}

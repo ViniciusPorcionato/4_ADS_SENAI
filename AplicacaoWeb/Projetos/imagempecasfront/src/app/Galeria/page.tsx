@@ -1,5 +1,5 @@
 import { Gallery } from "@/components/gallery";
-export const metadata = { title: "Gallery" };
+export const metadata = { title: "Catálogo de peças" };
 export default async function GalleryPage({
   searchParams,
 }: {

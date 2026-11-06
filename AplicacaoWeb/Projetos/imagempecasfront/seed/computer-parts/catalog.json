@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "placa-mae-atx",
+    "name": "Placa-mãe ATX",
+    "tags": "placa-mae, hardware, computador",
+    "subject": "one desktop computer ATX motherboard, black PCB, CPU socket with protective cap, four DIMM slots, PCIe slots, heatsinks and rear I/O ports, no installed graphics card",
+    "file": "placa-mae-atx.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one desktop computer ATX motherboard, black PCB, CPU socket with protective cap, four DIMM slots, PCIe slots, heatsinks and rear I/O ports, no installed graphics card. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "placa-video",
+    "name": "Placa de vídeo dedicada",
+    "tags": "placa-video, gpu, hardware",
+    "subject": "one modern discrete desktop graphics card, black dual-fan cooler, visible PCIe gold edge connector, metal rear port bracket and exposed heatsink edges",
+    "file": "placa-video.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one modern discrete desktop graphics card, black dual-fan cooler, visible PCIe gold edge connector, metal rear port bracket and exposed heatsink edges. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "processador",
+    "name": "Processador para desktop",
+    "tags": "processador, cpu, hardware",
+    "subject": "one desktop computer processor, square silver metal heat spreader on a green substrate, lying flat at a three-quarter angle so the top and thin substrate edge are visible",
+    "file": "processador.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one desktop computer processor, square silver metal heat spreader on a green substrate, lying flat at a three-quarter angle so the top and thin substrate edge are visible. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "memoria-ram",
+    "name": "Kit de memória RAM para desktop",
+    "tags": "memoria, ram, desktop",
+    "subject": "a matching pair of desktop DDR memory DIMM modules with black heat spreaders and clearly visible gold edge contacts, standing side by side at a slight angle",
+    "file": "memoria-ram.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of a matching pair of desktop DDR memory DIMM modules with black heat spreaders and clearly visible gold edge contacts, standing side by side at a slight angle. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "ssd-nvme",
+    "name": "SSD NVMe M.2",
+    "tags": "ssd, nvme, armazenamento",
+    "subject": "one M.2 2280 NVMe solid state drive, black narrow circuit board, visible memory chips, gold M-key connector at one end and mounting notch at the other",
+    "file": "ssd-nvme.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one M.2 2280 NVMe solid state drive, black narrow circuit board, visible memory chips, gold M-key connector at one end and mounting notch at the other. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "ssd-sata",
+    "name": "SSD SATA de 2,5 polegadas",
+    "tags": "ssd, sata, armazenamento",
+    "subject": "one 2.5-inch SATA solid state drive in a slim charcoal aluminum enclosure, three-quarter rear view clearly showing SATA power and data connectors",
+    "file": "ssd-sata.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one 2.5-inch SATA solid state drive in a slim charcoal aluminum enclosure, three-quarter rear view clearly showing SATA power and data connectors. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "disco-rigido",
+    "name": "Disco rígido para desktop",
+    "tags": "hd, disco, armazenamento",
+    "subject": "one 3.5-inch desktop hard disk drive with a realistic brushed silver metal top cover, stamped circular contours, black base and visible rear SATA connectors",
+    "file": "disco-rigido.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one 3.5-inch desktop hard disk drive with a realistic brushed silver metal top cover, stamped circular contours, black base and visible rear SATA connectors. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "fonte-alimentacao",
+    "name": "Fonte de alimentação modular",
+    "tags": "fonte, energia, computador",
+    "subject": "one ATX modular desktop PC power supply, matte black metal enclosure, large fan grille on top, IEC power inlet and switch, modular cable sockets visible on a neighboring face",
+    "file": "fonte-alimentacao.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one ATX modular desktop PC power supply, matte black metal enclosure, large fan grille on top, IEC power inlet and switch, modular cable sockets visible on a neighboring face. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "cooler-torre",
+    "name": "Cooler de processador tipo torre",
+    "tags": "cooler, cpu, refrigeracao",
+    "subject": "one tower-style CPU air cooler, dense silver aluminum fin stack, six curved copper heat pipes and one attached black square cooling fan",
+    "file": "cooler-torre.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one tower-style CPU air cooler, dense silver aluminum fin stack, six curved copper heat pipes and one attached black square cooling fan. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "watercooler",
+    "name": "Kit de refrigeração líquida",
+    "tags": "watercooler, cpu, refrigeracao",
+    "subject": "one closed-loop desktop CPU liquid cooler assembly, a compact rectangular radiator with two black fans, two braided hoses connected to a circular CPU pump block, all fully visible in a tidy arrangement",
+    "file": "watercooler.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one closed-loop desktop CPU liquid cooler assembly, a compact rectangular radiator with two black fans, two braided hoses connected to a circular CPU pump block, all fully visible in a tidy arrangement. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "ventoinha-gabinete",
+    "name": "Ventoinha para gabinete",
+    "tags": "ventoinha, cooler, gabinete",
+    "subject": "one square black desktop PC case fan, nine clearly separated curved blades, round central hub, four corner mounting holes and a short neatly curled fan cable",
+    "file": "ventoinha-gabinete.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one square black desktop PC case fan, nine clearly separated curved blades, round central hub, four corner mounting holes and a short neatly curled fan cable. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "placa-rede",
+    "name": "Placa de rede Ethernet PCI Express",
+    "tags": "rede, ethernet, pci",
+    "subject": "one small PCI Express Ethernet network adapter card, green PCB, black controller chip, gold PCIe contacts and silver metal bracket with one RJ45 Ethernet port",
+    "file": "placa-rede.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one small PCI Express Ethernet network adapter card, green PCB, black controller chip, gold PCIe contacts and silver metal bracket with one RJ45 Ethernet port. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "placa-wifi",
+    "name": "Placa Wi-Fi com antenas",
+    "tags": "wifi, rede, antena",
+    "subject": "one desktop PCI Express Wi-Fi adapter card, black small circuit board with gold connector, metal I/O bracket, two black pivoting external antennas attached at the rear",
+    "file": "placa-wifi.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one desktop PCI Express Wi-Fi adapter card, black small circuit board with gold connector, metal I/O bracket, two black pivoting external antennas attached at the rear. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "placa-som",
+    "name": "Placa de som PCI Express",
+    "tags": "som, audio, pci",
+    "subject": "one desktop PCI Express sound card, dark circuit board with a prominent rectangular audio processor and capacitors, gold PCIe contacts and a silver bracket with colored 3.5mm audio jacks",
+    "file": "placa-som.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one desktop PCI Express sound card, dark circuit board with a prominent rectangular audio processor and capacitors, gold PCIe contacts and a silver bracket with colored 3.5mm audio jacks. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "cabo-sata",
+    "name": "Cabo de dados SATA",
+    "tags": "cabo, sata, conexao",
+    "subject": "one red SATA data cable loosely curved, black L-keyed SATA plugs with metal locking clips visible at both ends",
+    "file": "cabo-sata.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one red SATA data cable loosely curved, black L-keyed SATA plugs with metal locking clips visible at both ends. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "hub-usbc",
+    "name": "Hub USB-C com múltiplas conexões",
+    "tags": "hub, usb, conectividade",
+    "subject": "one compact dark gray aluminum USB-C multiport hub, a short integrated USB-C cable, two USB-A ports, HDMI port and SD card slot visibly placed along its sides",
+    "file": "hub-usbc.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one compact dark gray aluminum USB-C multiport hub, a short integrated USB-C cable, two USB-A ports, HDMI port and SD card slot visibly placed along its sides. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "bateria-notebook",
+    "name": "Bateria interna para notebook",
+    "tags": "bateria, notebook, energia",
+    "subject": "one slim internal lithium polymer laptop battery pack, flat black rectangular pouch assembly with mounting tabs, a short multicolor wire harness and small white connector",
+    "file": "bateria-notebook.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one slim internal lithium polymer laptop battery pack, flat black rectangular pouch assembly with mounting tabs, a short multicolor wire harness and small white connector. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "placa-microcontrolador",
+    "name": "Placa de desenvolvimento eletrônico",
+    "tags": "placa, eletronica, microcontrolador",
+    "subject": "one generic microcontroller development circuit board, blue PCB, black microcontroller IC, two parallel rows of black female pin headers and a USB connector, no brand markings",
+    "file": "placa-microcontrolador.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one generic microcontroller development circuit board, blue PCB, black microcontroller IC, two parallel rows of black female pin headers and a USB connector, no brand markings. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "dissipador-aluminio",
+    "name": "Dissipador de calor de alumínio",
+    "tags": "dissipador, aluminio, refrigeracao",
+    "subject": "one compact extruded aluminum electronics heatsink, polished silver rectangular base with twelve straight parallel vertical cooling fins",
+    "file": "dissipador-aluminio.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one compact extruded aluminum electronics heatsink, polished silver rectangular base with twelve straight parallel vertical cooling fins. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  },
+  {
+    "slug": "tela-notebook",
+    "name": "Painel de tela para notebook",
+    "tags": "tela, painel, notebook",
+    "subject": "one replacement bare laptop LCD display panel, unlit glossy dark screen, slim silver metal edge frame and visible narrow connector ribbon tab, no laptop lid or keyboard",
+    "file": "tela-notebook.jpg",
+    "prompt": "Use case: product-mockup. Asset type: product image for a Brazilian computer and electronics parts catalog. Primary request: Generate a photorealistic studio catalog photograph of one replacement bare laptop LCD display panel, unlit glossy dark screen, slim silver metal edge frame and visible narrow connector ribbon tab, no laptop lid or keyboard. Landscape 3:2 composition, the complete item centered and fully visible, three-quarter angle, clean margins suitable for cropping into a web gallery. Neutral charcoal-gray seamless studio background, soft grounded shadow, diffused key light and a delicate rim light to separate black electronics from the dark background. Accurate recognizable hardware, natural materials, crisp ports connectors circuit traces and metal details. Single product or the specified kit only. No text, labels, typography, logos, brand names, watermarks, people, decorative props or collage. This is illustrative generated product imagery, no invented brand or specifications."
+  }
+]

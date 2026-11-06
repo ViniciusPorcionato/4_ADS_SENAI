@@ -1,0 +1,182 @@
+[
+  {
+    "id": "placa-mae-atx",
+    "url": "/catalog/placa-mae-atx.jpg",
+    "name": "Placa-mãe ATX",
+    "extension": "JPEG",
+    "size": 444510,
+    "uploadDate": "2026-11-05",
+    "tags": ["placa-mae", "hardware", "computador"]
+  },
+  {
+    "id": "placa-video",
+    "url": "/catalog/placa-video.jpg",
+    "name": "Placa de vídeo dedicada",
+    "extension": "JPEG",
+    "size": 362146,
+    "uploadDate": "2026-11-05",
+    "tags": ["placa-video", "gpu", "hardware"]
+  },
+  {
+    "id": "processador",
+    "url": "/catalog/processador.jpg",
+    "name": "Processador para desktop",
+    "extension": "JPEG",
+    "size": 284739,
+    "uploadDate": "2026-11-05",
+    "tags": ["processador", "cpu", "hardware"]
+  },
+  {
+    "id": "memoria-ram",
+    "url": "/catalog/memoria-ram.jpg",
+    "name": "Kit de memória RAM para desktop",
+    "extension": "JPEG",
+    "size": 243215,
+    "uploadDate": "2026-11-05",
+    "tags": ["memoria", "ram", "desktop"]
+  },
+  {
+    "id": "ssd-nvme",
+    "url": "/catalog/ssd-nvme.jpg",
+    "name": "SSD NVMe M.2",
+    "extension": "JPEG",
+    "size": 268010,
+    "uploadDate": "2026-11-05",
+    "tags": ["ssd", "nvme", "armazenamento"]
+  },
+  {
+    "id": "ssd-sata",
+    "url": "/catalog/ssd-sata.jpg",
+    "name": "SSD SATA de 2,5 polegadas",
+    "extension": "JPEG",
+    "size": 245275,
+    "uploadDate": "2026-11-05",
+    "tags": ["ssd", "sata", "armazenamento"]
+  },
+  {
+    "id": "disco-rigido",
+    "url": "/catalog/disco-rigido.jpg",
+    "name": "Disco rígido para desktop",
+    "extension": "JPEG",
+    "size": 244375,
+    "uploadDate": "2026-11-05",
+    "tags": ["hd", "disco", "armazenamento"]
+  },
+  {
+    "id": "fonte-alimentacao",
+    "url": "/catalog/fonte-alimentacao.jpg",
+    "name": "Fonte de alimentação modular",
+    "extension": "JPEG",
+    "size": 355799,
+    "uploadDate": "2026-11-05",
+    "tags": ["fonte", "energia", "computador"]
+  },
+  {
+    "id": "cooler-torre",
+    "url": "/catalog/cooler-torre.jpg",
+    "name": "Cooler de processador tipo torre",
+    "extension": "JPEG",
+    "size": 266979,
+    "uploadDate": "2026-11-05",
+    "tags": ["cooler", "cpu", "refrigeracao"]
+  },
+  {
+    "id": "watercooler",
+    "url": "/catalog/watercooler.jpg",
+    "name": "Kit de refrigeração líquida",
+    "extension": "JPEG",
+    "size": 264562,
+    "uploadDate": "2026-11-05",
+    "tags": ["watercooler", "cpu", "refrigeracao"]
+  },
+  {
+    "id": "ventoinha-gabinete",
+    "url": "/catalog/ventoinha-gabinete.jpg",
+    "name": "Ventoinha para gabinete",
+    "extension": "JPEG",
+    "size": 270139,
+    "uploadDate": "2026-11-05",
+    "tags": ["ventoinha", "cooler", "gabinete"]
+  },
+  {
+    "id": "placa-rede",
+    "url": "/catalog/placa-rede.jpg",
+    "name": "Placa de rede Ethernet PCI Express",
+    "extension": "JPEG",
+    "size": 288246,
+    "uploadDate": "2026-11-05",
+    "tags": ["rede", "ethernet", "pci"]
+  },
+  {
+    "id": "placa-wifi",
+    "url": "/catalog/placa-wifi.jpg",
+    "name": "Placa Wi-Fi com antenas",
+    "extension": "JPEG",
+    "size": 190698,
+    "uploadDate": "2026-11-05",
+    "tags": ["wifi", "rede", "antena"]
+  },
+  {
+    "id": "placa-som",
+    "url": "/catalog/placa-som.jpg",
+    "name": "Placa de som PCI Express",
+    "extension": "JPEG",
+    "size": 332379,
+    "uploadDate": "2026-11-05",
+    "tags": ["som", "audio", "pci"]
+  },
+  {
+    "id": "cabo-sata",
+    "url": "/catalog/cabo-sata.jpg",
+    "name": "Cabo de dados SATA",
+    "extension": "JPEG",
+    "size": 164587,
+    "uploadDate": "2026-11-05",
+    "tags": ["cabo", "sata", "conexao"]
+  },
+  {
+    "id": "hub-usbc",
+    "url": "/catalog/hub-usbc.jpg",
+    "name": "Hub USB-C com múltiplas conexões",
+    "extension": "JPEG",
+    "size": 213195,
+    "uploadDate": "2026-11-05",
+    "tags": ["hub", "usb", "conectividade"]
+  },
+  {
+    "id": "bateria-notebook",
+    "url": "/catalog/bateria-notebook.jpg",
+    "name": "Bateria interna para notebook",
+    "extension": "JPEG",
+    "size": 172533,
+    "uploadDate": "2026-11-05",
+    "tags": ["bateria", "notebook", "energia"]
+  },
+  {
+    "id": "placa-microcontrolador",
+    "url": "/catalog/placa-microcontrolador.jpg",
+    "name": "Placa de desenvolvimento eletrônico",
+    "extension": "JPEG",
+    "size": 324616,
+    "uploadDate": "2026-11-05",
+    "tags": ["placa", "eletronica", "microcontrolador"]
+  },
+  {
+    "id": "dissipador-aluminio",
+    "url": "/catalog/dissipador-aluminio.jpg",
+    "name": "Dissipador de calor de alumínio",
+    "extension": "JPEG",
+    "size": 260459,
+    "uploadDate": "2026-11-05",
+    "tags": ["dissipador", "aluminio", "refrigeracao"]
+  },
+  {
+    "id": "tela-notebook",
+    "url": "/catalog/tela-notebook.jpg",
+    "name": "Painel de tela para notebook",
+    "extension": "JPEG",
+    "size": 148635,
+    "uploadDate": "2026-11-05",
+    "tags": ["tela", "painel", "notebook"]
+  }
+]

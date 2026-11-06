@@ -84,16 +84,18 @@ export function UploadForm() {
         );
       else
         setError(
-          result.error || "The image could not be saved. Please try again.",
+          result.error || "Não foi possível salvar a imagem. Tente novamente.",
         );
     };
     xhr.onerror = () => {
       setSaving(false);
-      setError("Connection interrupted. Please try again.");
+      setError("Conexão interrompida. Tente novamente.");
     };
     xhr.ontimeout = () => {
       setSaving(false);
-      setError("Upload timed out. Check the gallery before retrying.");
+      setError(
+        "O envio demorou mais que o esperado. Confira a galeria antes de tentar novamente.",
+      );
     };
     setSaving(true);
     setProgress(0);
@@ -104,7 +106,7 @@ export function UploadForm() {
       <Header />
       <main className="upload-page">
         <section className="panel upload-card">
-          <h1>Publish New Image</h1>
+          <h1>Cadastrar peça</h1>
           <form
             onSubmit={submit}
             noValidate
@@ -112,10 +114,10 @@ export function UploadForm() {
             aria-busy={saving}
           >
             <div className="field">
-              <label htmlFor="image-name">Image Name</label>
+              <label htmlFor="image-name">Nome da peça</label>
               <input
                 id="image-name"
-                placeholder="Enter image name"
+                placeholder="Digite o nome da peça"
                 value={name}
                 disabled={saving}
                 onChange={(event) => {
@@ -126,14 +128,14 @@ export function UploadForm() {
                 aria-describedby="name-hint name-error"
                 required
               />
-              <small id="name-hint">Max 50 characters</small>
+              <small id="name-hint">Máximo de 50 caracteres</small>
               <FieldError id="name-error" message={errors.name} />
             </div>
             <div className="field">
-              <label htmlFor="image-tags">Tags</label>
+              <label htmlFor="image-tags">Palavras-chave</label>
               <input
                 id="image-tags"
-                placeholder="e.g. motor, industrial, HD"
+                placeholder="Ex.: placa-mãe, memória, armazenamento"
                 value={tags}
                 disabled={saving}
                 onChange={(event) => {
@@ -144,11 +146,11 @@ export function UploadForm() {
                 aria-describedby="tags-hint tags-error"
                 required
               />
-              <small id="tags-hint">Max 50 characters</small>
+              <small id="tags-hint">Máximo de 50 caracteres</small>
               <FieldError id="tags-error" message={errors.tags} />
             </div>
             <div className="field">
-              <label htmlFor="file-input">Upload Image</label>
+              <label htmlFor="file-input">Imagem da peça</label>
               <input
                 className="sr-only"
                 tabIndex={-1}
@@ -171,7 +173,7 @@ export function UploadForm() {
                     className="text-link"
                     onClick={() => input.current?.click()}
                   >
-                    Change file
+                    Trocar arquivo
                     <Icon name="refresh" />
                   </button>
                 </div>
@@ -196,8 +198,10 @@ export function UploadForm() {
                 >
                   <Icon name="upload" />
                   <span>
-                    <strong>Click to select or drag an image</strong>
-                    <small>PNG, JPEG or GIF — Max 4 MB</small>
+                    <strong>
+                      Clique para selecionar ou arraste uma imagem
+                    </strong>
+                    <small>PNG, JPEG ou GIF — Até 4 MB</small>
                   </span>
                 </button>
               )}
@@ -205,11 +209,11 @@ export function UploadForm() {
             </div>
             {file && preview && (
               <div className="field preview-field">
-                <span className="field-label">Image Preview</span>
+                <span className="field-label">Prévia da imagem</span>
                 <div className="preview-border">
                   <Image
                     src={preview}
-                    alt={`Preview of ${file.name}`}
+                    alt={`Prévia de ${file.name}`}
                     width={536}
                     height={240}
                     unoptimized
@@ -218,20 +222,20 @@ export function UploadForm() {
                       setFile(null);
                       setErrors((previous) => ({
                         ...previous,
-                        file: "This file could not be read as an image",
+                        file: "Não foi possível abrir este arquivo como imagem",
                       }));
                     }}
                   />
                 </div>
                 <div className="preview-meta">
                   <span>
-                    Filename: <b>{file.name}</b>
+                    Arquivo: <b>{file.name}</b>
                   </span>
                   <span>
-                    Size: <b>{formatSize(file.size)}</b>
+                    Tamanho: <b>{formatSize(file.size)}</b>
                   </span>
                   <span>
-                    Format: <b>{file.type.split("/")[1].toUpperCase()}</b>
+                    Formato: <b>{file.type.split("/")[1].toUpperCase()}</b>
                   </span>
                 </div>
               </div>
@@ -241,15 +245,15 @@ export function UploadForm() {
                 <div>
                   <strong>
                     {progress === 100
-                      ? "Saving image..."
-                      : "Uploading image..."}
+                      ? "Salvando imagem..."
+                      : "Enviando imagem..."}
                   </strong>
                   <span>{progress}%</span>
                 </div>
                 <progress
                   value={progress}
                   max={100}
-                  aria-label="Upload progress"
+                  aria-label="Progresso do envio"
                 />
               </div>
             )}
@@ -257,11 +261,11 @@ export function UploadForm() {
             <div className="form-actions">
               {saving ? (
                 <button type="button" className="button secondary" disabled>
-                  Cancel
+                  Cancelar
                 </button>
               ) : (
                 <Link href="/Galeria" className="button secondary">
-                  Cancel
+                  Cancelar
                 </Link>
               )}
               <button
@@ -270,7 +274,7 @@ export function UploadForm() {
                 disabled={saving}
               >
                 {saving && <Icon name="spinner" spin />}
-                {saving ? "Saving..." : "Save"}
+                {saving ? "Salvando..." : "Salvar peça"}
               </button>
             </div>
           </form>

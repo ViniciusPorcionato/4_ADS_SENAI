@@ -1,0 +1,2 @@
+# Local PostgreSQL data directory (managed by Docker, not source code).
+/AplicacaoWeb/Projetos/imagemPecas/data/
