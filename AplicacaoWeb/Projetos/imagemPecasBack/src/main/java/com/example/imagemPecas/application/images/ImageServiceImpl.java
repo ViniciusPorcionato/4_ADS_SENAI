@@ -33,5 +33,3 @@ public class ImageServiceImpl implements ImageService {
         return repository.findByExtensionAndNameOrTagsLike(extension,query);
     }
 }
-
-

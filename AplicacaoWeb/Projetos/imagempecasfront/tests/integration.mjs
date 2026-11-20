@@ -4,8 +4,6 @@ import { readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 
-// Exercise the real Next.js route handlers against an isolated Spring-compatible
-// HTTP fixture. No user database or running application is modified.
 const fixture = await readFile(
   new URL("../public/catalog/placa-mae-atx.jpg", import.meta.url),
 );
@@ -37,7 +35,10 @@ const mock = createServer(async (request, response) => {
     return;
   }
   if (url.pathname === "/v1/images/test-image") {
-    response.writeHead(200, { "Content-Type": "image/jpeg" }).end(fixture);
+    response.writeHead(200, {
+      "Content-Type": "image/jpeg",
+      "Content-Disposition": "attachment; filename=\"placa.jpeg\"; filename*=UTF-8''Placa%20de%20teste.jpeg",
+    }).end(fixture);
     return;
   }
   lastQuery = url.searchParams;
@@ -50,7 +51,7 @@ const mock = createServer(async (request, response) => {
               name: "Placa de teste",
               extension: "JPEG",
               size: fixture.length,
-              uploadDate: "2026-10-22",
+              uploadDate: "22/10/2026",
             },
           ]
         : [],
@@ -93,7 +94,7 @@ try {
         break;
       }
     } catch {
-      /* startup */
+      ready = false;
     }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
@@ -154,8 +155,13 @@ try {
   const list = await (await fetch(`${base}/api/images`)).json();
   assert.equal(list[0].url, "/api/images/test-image");
   assert.equal(list[0].name, "Placa de teste");
+  assert.equal(list[0].uploadDate, "22/10/2026");
   const image = await fetch(`${base}${list[0].url}`);
   assert.equal(image.headers.get("content-type"), "image/jpeg");
+  assert.equal(
+    image.headers.get("content-disposition"),
+    "attachment; filename=\"placa.jpeg\"; filename*=UTF-8''Placa%20de%20teste.jpeg",
+  );
   assert.deepEqual(Buffer.from(await image.arrayBuffer()), fixture);
   upstreamStatus = 500;
   assert.equal((await fetch(`${base}/api/images`)).status, 502);

@@ -5,9 +5,9 @@ import com.example.imagemPecas.domain.enums.ImageExtension;
 import com.example.imagemPecas.domain.service.ImageService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,6 +15,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -43,7 +44,6 @@ public class ImagesController {
         return ResponseEntity.created(imageUri).build();
     }
 
-    // /v1/images/{id}
     @GetMapping("{id}")
     public ResponseEntity<byte[]> getImage(@PathVariable("id") String id) {
         var possibleImage = service.getById(id);
@@ -55,19 +55,18 @@ public class ImagesController {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(image.getExtension().getMediaType());
         headers.setContentLength(image.getSize());
-        // inline; filename="image.PNG"
-        headers.setContentDispositionFormData("inline; filename= \"" + image.getName() + "\"",image.getFileName());
+        headers.setContentDisposition(ContentDisposition.attachment()
+                .filename(image.getFileName(), StandardCharsets.UTF_8)
+                .build());
 
         return new ResponseEntity<>(image.getFile(), headers, HttpStatus.OK);
     }
 
-    // localhost:8080/v1/images?extension=PNG&query=Nature
     @GetMapping
     public ResponseEntity<List<ImageDTO>> search(
             @RequestParam(value = "extension", required = false, defaultValue = "") String extension,
             @RequestParam(value = "query", required = false) String query){
 
-        //var result = service.search(ImageExtension.valueOf(extension), query);
         var result = service.search(ImageExtension.ofName(extension), query);
         var images = result.stream().map(image ->{
             var url = buildImageURL(image);
@@ -76,25 +75,8 @@ public class ImagesController {
         return ResponseEntity.ok(images);
     }
 
-
-
-    /* //teste sem passar pelo IMAGEDTO
-    // localhost:8080/v1/images?extension=PNG&query=Nature
-    @GetMapping
-    public ResponseEntity<List<Image>> search(
-            @RequestParam(value = "extension", required = false, defaultValue = "") String extension,
-            @RequestParam(value = "query", required = false) String query){
-
-        var result = service.search(ImageExtension.ofName(extension), query);
-
-        return ResponseEntity.ok(result);
-    }
-    */
-    //localhost:8080/v1/images/xyxyxyxyxyxyxyx
     private URI buildImageURL(Image image){
         String imagePath = "/" + image.getId();
-        //return ServletUriComponentsBuilder.fromCurrentRequest().path(imagePath).build().toUri();
         return ServletUriComponentsBuilder.fromCurrentRequestUri().path(imagePath).build().toUri();
     }
 }
-

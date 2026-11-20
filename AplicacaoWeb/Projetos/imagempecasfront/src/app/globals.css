@@ -53,7 +53,6 @@ button:disabled {
   opacity: 0.6;
 }
 a {
-  color: inherit;
   text-decoration: none;
 }
 button {
@@ -126,27 +125,43 @@ p {
   border: 1px solid transparent;
   white-space: nowrap;
 }
-.primary {
-  background: var(--primary);
-  color: white;
+@layer components {
+  .primary,
+  .navy {
+    background: var(--primary);
+    color: white;
+  }
+  .secondary {
+    background: var(--surface);
+    color: var(--muted);
+  }
 }
-.primary:hover:not(:disabled) {
-  background: #bb2735;
-}
-.navy {
-  background: var(--primary);
-  color: white;
-}
-.navy:hover:not(:disabled) {
-  background: #bb2735;
-}
-.secondary {
-  background: var(--surface);
+.button.secondary {
   border-color: var(--border);
-  color: var(--muted);
 }
-.secondary:hover {
-  background: var(--background);
+.site-layout {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.site-layout > main {
+  flex: 1;
+  min-height: 0;
+}
+.site-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.loading-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--muted);
 }
 .site-header {
   min-height: 69px;
@@ -318,6 +333,26 @@ input[aria-invalid="true"] {
   display: block;
   position: relative;
   background: var(--border);
+}
+.card-image-actions {
+  position: relative;
+}
+.card-preview {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #151619e6;
+  color: var(--foreground);
+  font-size: 12px;
+}
+.card-preview:hover {
+  background: #373a42;
 }
 .thumbnail > img {
   object-fit: contain;
@@ -701,14 +736,6 @@ progress::-webkit-progress-value {
   max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
-}
-.spin {
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 @keyframes countdown {
   to {

@@ -9,6 +9,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 @Entity
 @Table
@@ -37,9 +38,7 @@ public class Image {
     @Lob
     private byte[] file;
 
-    public String getFileName(){
-        return getName().concat("").concat(getExtension().name());
+    public String getFileName() {
+        return getName() + "." + getExtension().name().toLowerCase(Locale.ROOT);
     }
 }
-
-

@@ -8,13 +8,10 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import {
-  demoImages,
-  formatDate,
-  formatSize,
-  type PartImage,
-} from "@/lib/images";
-import { Alert, Header, Icon } from "./ui";
+import { demoImages, formatBytes, type PartImage } from "@/lib/images";
+import { Alert, Icon } from "./ui";
+import { Template } from "./template";
+import { ImageCard } from "./image-card";
 
 async function fetchImages(
   search: string,
@@ -58,7 +55,7 @@ function ImageViewer({ item, close }: { item: PartImage; close: () => void }) {
         <div className="viewer-details">
           <strong>{item.name}</strong>
           <span>
-            Tamanho: <b>{formatSize(item.size)}</b>
+            Tamanho: <b>{formatBytes(item.size)}</b>
           </span>
           {dimensions && (
             <span>
@@ -117,67 +114,6 @@ function ImageViewer({ item, close }: { item: PartImage; close: () => void }) {
   );
 }
 
-function ImageCard({
-  item,
-  open,
-  fresh,
-}: {
-  item: PartImage;
-  open: () => void;
-  fresh: boolean;
-}) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <article className={`image-card ${fresh ? "new-image" : ""}`}>
-      <button
-        className="thumbnail"
-        onClick={open}
-        aria-label={`Ampliar imagem de ${item.name}`}
-      >
-        {failed ? (
-          <span className="image-unavailable">Imagem indisponível</span>
-        ) : (
-          <Image
-            src={item.url}
-            alt={item.name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
-            unoptimized
-            onError={() => setFailed(true)}
-          />
-        )}
-        {fresh && <span className="new-badge">Recém-cadastrada</span>}
-        <span className="zoom-hint">
-          <Icon name="zoom" />
-          Clique para ampliar
-        </span>
-      </button>
-      <div className="card-details">
-        <h2>{item.name}</h2>
-        {!!item.tags?.length && (
-          <div className="tags">
-            {item.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        )}
-        <div className="card-rule" aria-hidden="true" />
-        <div className="image-meta">
-          <span>
-            Formato: <b>{item.extension}</b>
-          </span>
-          <span>
-            Tamanho: <b>{formatSize(item.size)}</b>
-          </span>
-          <span>
-            Data: <b>{formatDate(item.uploadDate)}</b>
-          </span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export function Gallery({
   demo = false,
   published,
@@ -199,7 +135,7 @@ export function Gallery({
     request.current = controller;
     try {
       const result = await fetchImages(search, format, controller.signal);
-      setItems(result);
+      if (!controller.signal.aborted) setItems(result);
     } catch (err) {
       if (!controller.signal.aborted)
         setError(
@@ -261,8 +197,11 @@ export function Gallery({
   }
   return (
     <>
-      <Header />
-      <main className="gallery-page">
+      <Template
+        className="gallery-page"
+        loading={loading}
+        loadingMessage="Buscando imagens..."
+      >
         <div className="catalog-heading">
           <div>
             <h1>Peças de informática e eletrônicos</h1>
@@ -298,7 +237,10 @@ export function Gallery({
             </select>
             <Icon name="chevron" />
           </div>
-          <button className="button navy" disabled={loading}>
+          <button
+            className="button navy enabled:hover:bg-red-400 enabled:hover:text-zinc-950"
+            disabled={loading}
+          >
             {loading ? "Buscando..." : "Buscar"}
           </button>
         </form>
@@ -308,17 +250,12 @@ export function Gallery({
             <Link href="/Galeria">Abrir catálogo da empresa</Link>
           </aside>
         )}
-        {loading ? (
-          <div className="empty-state" role="status">
-            <Icon name="spinner-red" spin />
-            <p>Buscando imagens...</p>
-          </div>
-        ) : error ? (
+        {!loading && error && (
           <div className="gallery-error">
             <Alert>{error}</Alert>
             <div className="error-actions">
               <button
-                className="button primary"
+                className="button primary hover:bg-red-400 hover:text-zinc-950"
                 onClick={() => {
                   setLoading(true);
                   setError("");
@@ -327,12 +264,16 @@ export function Gallery({
               >
                 Tentar novamente
               </button>
-              <Link href="/Galeria?demo=1" className="button secondary">
+              <Link
+                href="/Galeria?demo=1"
+                className="button secondary hover:bg-zinc-700 hover:text-zinc-100"
+              >
                 Ver demonstração
               </Link>
             </div>
           </div>
-        ) : items.length ? (
+        )}
+        {items.length > 0 ? (
           <div className="gallery-grid">
             {[...items]
               .sort(
@@ -348,7 +289,7 @@ export function Gallery({
                 />
               ))}
           </div>
-        ) : (
+        ) : !loading && !error ? (
           <div className="empty-state" role="status">
             <div className="empty-icon">
               <Icon name="empty" />
@@ -361,7 +302,7 @@ export function Gallery({
               Cadastrar uma peça
             </Link>
           </div>
-        )}
+        ) : null}
         {toast && (
           <div className="success-toast" role="status">
             <div>
@@ -379,7 +320,7 @@ export function Gallery({
             </div>
           </div>
         )}
-      </main>
+      </Template>
       {selected && (
         <ImageViewer item={selected} close={() => setSelected(null)} />
       )}

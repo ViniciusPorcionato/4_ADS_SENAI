@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { formatSize, validateDetails, validateImage } from "@/lib/images";
-import { Alert, FieldError, Header, Icon } from "./ui";
+import { formatBytes, validateDetails, validateImage } from "@/lib/images";
+import { Alert, FieldError, Icon } from "./ui";
+import { Template } from "./template";
 
 export function UploadForm() {
   const router = useRouter();
@@ -76,7 +77,7 @@ export function UploadForm() {
       try {
         result = JSON.parse(xhr.responseText);
       } catch {
-        /* Handled by the generic error below. */
+        result = {};
       }
       if (xhr.status >= 200 && xhr.status < 300)
         router.push(
@@ -102,184 +103,181 @@ export function UploadForm() {
     xhr.send(data);
   }
   return (
-    <>
-      <Header />
-      <main className="upload-page">
-        <section className="panel upload-card">
-          <h1>Cadastrar peça</h1>
-          <form
-            onSubmit={submit}
-            noValidate
-            className="upload-form"
-            aria-busy={saving}
-          >
-            <div className="field">
-              <label htmlFor="image-name">Nome da peça</label>
-              <input
-                id="image-name"
-                placeholder="Digite o nome da peça"
-                value={name}
-                disabled={saving}
-                onChange={(event) => {
-                  setName(event.target.value);
-                  setErrors((previous) => ({ ...previous, name: "" }));
-                }}
-                aria-invalid={!!errors.name}
-                aria-describedby="name-hint name-error"
-                required
-              />
-              <small id="name-hint">Máximo de 50 caracteres</small>
-              <FieldError id="name-error" message={errors.name} />
-            </div>
-            <div className="field">
-              <label htmlFor="image-tags">Palavras-chave</label>
-              <input
-                id="image-tags"
-                placeholder="Ex.: placa-mãe, memória, armazenamento"
-                value={tags}
-                disabled={saving}
-                onChange={(event) => {
-                  setTags(event.target.value);
-                  setErrors((previous) => ({ ...previous, tags: "" }));
-                }}
-                aria-invalid={!!errors.tags}
-                aria-describedby="tags-hint tags-error"
-                required
-              />
-              <small id="tags-hint">Máximo de 50 caracteres</small>
-              <FieldError id="tags-error" message={errors.tags} />
-            </div>
-            <div className="field">
-              <label htmlFor="file-input">Imagem da peça</label>
-              <input
-                className="sr-only"
-                tabIndex={-1}
-                ref={input}
-                id="file-input"
-                type="file"
-                accept="image/png,image/jpeg,image/gif"
-                disabled={saving}
-                onChange={(event) => choose(event.target.files?.[0])}
-              />
-              {file ? (
-                <div className="file-ready">
-                  <span>
-                    <Icon name="file-check" />
-                    <strong>{file.name}</strong>
-                  </span>
-                  <button
-                    type="button"
-                    disabled={saving}
-                    className="text-link"
-                    onClick={() => input.current?.click()}
-                  >
-                    Trocar arquivo
-                    <Icon name="refresh" />
-                  </button>
-                </div>
-              ) : (
+    <Template className="upload-page">
+      <section className="panel upload-card">
+        <h1>Cadastrar peça</h1>
+        <form
+          onSubmit={submit}
+          noValidate
+          className="upload-form"
+          aria-busy={saving}
+        >
+          <div className="field">
+            <label htmlFor="image-name">Nome da peça</label>
+            <input
+              id="image-name"
+              placeholder="Digite o nome da peça"
+              value={name}
+              disabled={saving}
+              onChange={(event) => {
+                setName(event.target.value);
+                setErrors((previous) => ({ ...previous, name: "" }));
+              }}
+              aria-invalid={!!errors.name}
+              aria-describedby="name-hint name-error"
+              required
+            />
+            <small id="name-hint">Máximo de 50 caracteres</small>
+            <FieldError id="name-error" message={errors.name} />
+          </div>
+          <div className="field">
+            <label htmlFor="image-tags">Palavras-chave</label>
+            <input
+              id="image-tags"
+              placeholder="Ex.: placa-mãe, memória, armazenamento"
+              value={tags}
+              disabled={saving}
+              onChange={(event) => {
+                setTags(event.target.value);
+                setErrors((previous) => ({ ...previous, tags: "" }));
+              }}
+              aria-invalid={!!errors.tags}
+              aria-describedby="tags-hint tags-error"
+              required
+            />
+            <small id="tags-hint">Máximo de 50 caracteres</small>
+            <FieldError id="tags-error" message={errors.tags} />
+          </div>
+          <div className="field">
+            <label htmlFor="file-input">Imagem da peça</label>
+            <input
+              className="sr-only"
+              tabIndex={-1}
+              ref={input}
+              id="file-input"
+              type="file"
+              accept="image/png,image/jpeg,image/gif"
+              disabled={saving}
+              onChange={(event) => choose(event.target.files?.[0])}
+            />
+            {file ? (
+              <div className="file-ready">
+                <span>
+                  <Icon name="file-check" />
+                  <strong>{file.name}</strong>
+                </span>
                 <button
-                  id="select-image"
                   type="button"
                   disabled={saving}
-                  className={`dropzone ${dragging ? "dragging" : ""} ${errors.file ? "invalid" : ""}`}
+                  className="text-link"
                   onClick={() => input.current?.click()}
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    setDragging(true);
-                  }}
-                  onDragLeave={() => setDragging(false)}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    setDragging(false);
-                    choose(event.dataTransfer.files[0]);
-                  }}
-                  aria-describedby="file-error"
                 >
-                  <Icon name="upload" />
-                  <span>
-                    <strong>
-                      Clique para selecionar ou arraste uma imagem
-                    </strong>
-                    <small>PNG, JPEG ou GIF — Até 4 MB</small>
-                  </span>
+                  Trocar arquivo
+                  <Icon name="refresh" />
                 </button>
-              )}
-              <FieldError id="file-error" message={errors.file} />
-            </div>
-            {file && preview && (
-              <div className="field preview-field">
-                <span className="field-label">Prévia da imagem</span>
-                <div className="preview-border">
-                  <Image
-                    src={preview}
-                    alt={`Prévia de ${file.name}`}
-                    width={536}
-                    height={240}
-                    unoptimized
-                    className="upload-preview"
-                    onError={() => {
-                      setFile(null);
-                      setErrors((previous) => ({
-                        ...previous,
-                        file: "Não foi possível abrir este arquivo como imagem",
-                      }));
-                    }}
-                  />
-                </div>
-                <div className="preview-meta">
-                  <span>
-                    Arquivo: <b>{file.name}</b>
-                  </span>
-                  <span>
-                    Tamanho: <b>{formatSize(file.size)}</b>
-                  </span>
-                  <span>
-                    Formato: <b>{file.type.split("/")[1].toUpperCase()}</b>
-                  </span>
-                </div>
               </div>
-            )}
-            {saving && (
-              <div className="upload-progress" role="status">
-                <div>
+            ) : (
+              <button
+                id="select-image"
+                type="button"
+                disabled={saving}
+                className={`dropzone ${dragging ? "dragging" : ""} ${errors.file ? "invalid" : ""}`}
+                onClick={() => input.current?.click()}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setDragging(false);
+                  choose(event.dataTransfer.files[0]);
+                }}
+                aria-describedby="file-error"
+              >
+                <Icon name="upload" />
+                <span>
                   <strong>
-                    {progress === 100
-                      ? "Salvando imagem..."
-                      : "Enviando imagem..."}
+                    Clique para selecionar ou arraste uma imagem
                   </strong>
-                  <span>{progress}%</span>
-                </div>
-                <progress
-                  value={progress}
-                  max={100}
-                  aria-label="Progresso do envio"
+                  <small>PNG, JPEG ou GIF — Até 4 MB</small>
+                </span>
+              </button>
+            )}
+            <FieldError id="file-error" message={errors.file} />
+          </div>
+          {file && preview && (
+            <div className="field preview-field">
+              <span className="field-label">Prévia da imagem</span>
+              <div className="preview-border">
+                <Image
+                  src={preview}
+                  alt={`Prévia de ${file.name}`}
+                  width={536}
+                  height={240}
+                  unoptimized
+                  className="upload-preview"
+                  onError={() => {
+                    setFile(null);
+                    setErrors((previous) => ({
+                      ...previous,
+                      file: "Não foi possível abrir este arquivo como imagem",
+                    }));
+                  }}
                 />
               </div>
-            )}
-            {error && <Alert>{error}</Alert>}
-            <div className="form-actions">
-              {saving ? (
-                <button type="button" className="button secondary" disabled>
-                  Cancelar
-                </button>
-              ) : (
-                <Link href="/Galeria" className="button secondary">
-                  Cancelar
-                </Link>
-              )}
-              <button
-                type="submit"
-                className="button primary"
-                disabled={saving}
-              >
-                {saving && <Icon name="spinner" spin />}
-                {saving ? "Salvando..." : "Salvar peça"}
-              </button>
+              <div className="preview-meta">
+                <span>
+                  Arquivo: <b>{file.name}</b>
+                </span>
+                <span>
+                  Tamanho: <b>{formatBytes(file.size)}</b>
+                </span>
+                <span>
+                  Formato: <b>{file.type.split("/")[1].toUpperCase()}</b>
+                </span>
+              </div>
             </div>
-          </form>
-        </section>
-      </main>
-    </>
+          )}
+          {saving && (
+            <div className="upload-progress" role="status">
+              <div>
+                <strong>
+                  {progress === 100
+                    ? "Salvando imagem..."
+                    : "Enviando imagem..."}
+                </strong>
+                <span>{progress}%</span>
+              </div>
+              <progress
+                value={progress}
+                max={100}
+                aria-label="Progresso do envio"
+              />
+            </div>
+          )}
+          {error && <Alert>{error}</Alert>}
+          <div className="form-actions">
+            {saving ? (
+              <button type="button" className="button secondary hover:bg-zinc-700 hover:text-zinc-100" disabled>
+                Cancelar
+              </button>
+            ) : (
+              <Link href="/Galeria" className="button secondary hover:bg-zinc-700 hover:text-zinc-100">
+                Cancelar
+              </Link>
+            )}
+            <button
+              type="submit"
+              className="button primary enabled:hover:bg-red-400 enabled:hover:text-zinc-950"
+              disabled={saving}
+            >
+              {saving && <Icon name="spinner" spin />}
+              {saving ? "Salvando..." : "Salvar peça"}
+            </button>
+          </div>
+        </form>
+      </section>
+    </Template>
   );
 }

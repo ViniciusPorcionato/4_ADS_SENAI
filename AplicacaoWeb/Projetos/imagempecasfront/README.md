@@ -38,6 +38,7 @@ A rota `/Galeria?demo=1` mostra os mesmos produtos usando arquivos locais, sem g
 
 - `/` → `/Galeria`: catálogo público com busca por nome/palavra-chave e filtro PNG/JPEG/GIF.
 - `/Formulario`: cadastro de peça com seleção ou arraste de arquivo, prévia, validação e progresso do envio.
+- Clique na imagem do cartão para baixar o arquivo original. O botão “Ampliar” abre a visualização.
 - Visualizador de imagem com download, dimensões reais, fechamento por Escape e retorno de foco.
 
 ## Backend
@@ -67,8 +68,13 @@ O DTO atual do backend não retorna palavras-chave; elas são cadastradas e pode
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run test:integration
 ```
 
 O teste de integração requer um build concluído e inicia temporariamente o Next.js e uma API de teste em portas livres. Ele confere busca, envio multipart, validações, leitura de imagem e erros do serviço, sem usar o banco real. Para persistir produtos, o backend real e seu banco configurado precisam estar ativos.
+
+A aplicação foi conferida com os roteiros das Aulas 14 e 15. A busca envia `query` e `extension`, permite combinar nome e formato e apresenta um estado vazio quando não encontra peças. O download preserva os bytes originais e o nome com ponto e extensão minúscula; o backend envia `Content-Disposition: attachment` com suporte a acentos, e o proxy Next.js preserva esse cabeçalho.
+
+O `Template` compartilha cabeçalho e rodapé, mostra o spinner somente durante a busca e mantém os resultados na tela com pulsação. `formatBytes` trata Bytes, KB, MB e GB; a API retorna a data como `dd/MM/yyyy`, e a demonstração local continua aceitando ISO.

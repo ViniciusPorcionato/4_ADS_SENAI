@@ -31,7 +31,7 @@ export function Icon({
       alt=""
       width={sizes[name]}
       height={sizes[name]}
-      className={spin ? "icon spin" : "icon"}
+      className={spin ? "icon animate-spin" : "icon"}
       unoptimized
     />
   );
@@ -52,7 +52,7 @@ export function Header() {
     <header className="site-header">
       <Brand />
       <nav aria-label="Navegação principal">
-        <Link className="button primary" href="/Formulario">
+        <Link className="button primary hover:bg-red-400 hover:text-zinc-950" href="/Formulario">
           <Icon name="plus" />
           Cadastrar peça
         </Link>

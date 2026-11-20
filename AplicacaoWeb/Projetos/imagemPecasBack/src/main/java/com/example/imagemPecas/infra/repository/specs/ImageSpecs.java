@@ -9,7 +9,6 @@ public class ImageSpecs {
     private ImageSpecs(){}
 
     public static Specification<Image> extensionEqual(ImageExtension extension){
-        //retorno copiado do ImageRepository - EXTENSION
         return (root, q, cb) -> cb.equal(root.get("extension"), extension);
     }
 
@@ -21,5 +20,3 @@ public class ImageSpecs {
         return (root, q, cb) -> cb.like( cb.upper(root.get("tags")),"%" + tags.toUpperCase() +"%" );
     }
 }
-
-

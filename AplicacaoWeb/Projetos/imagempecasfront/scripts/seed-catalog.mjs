@@ -1,7 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
-// Importação explícita e repetível: nunca apaga registros e evita duplicações.
 const base = (process.env.IMAGES_API_URL || "http://localhost:8080").replace(
   /\/$/,
   "",
