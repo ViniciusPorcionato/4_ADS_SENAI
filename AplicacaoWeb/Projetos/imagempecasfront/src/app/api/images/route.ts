@@ -4,7 +4,7 @@ import { MAX_FILE_SIZE, validateDetails, validateImage } from "@/lib/images";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const query = url.searchParams.get("query") || "";
-  const extension = url.searchParams.get("extension") || "";
+  const extension = (url.searchParams.get("extension") || "").toUpperCase();
   if (extension && !["PNG", "JPEG", "GIF"].includes(extension))
     return apiError("Formato de imagem inválido.", 400);
   try {

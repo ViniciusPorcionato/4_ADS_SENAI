@@ -72,7 +72,7 @@ const app = spawn(
   {
     env: {
       ...process.env,
-      IMAGES_API_URL: `http://127.0.0.1:${mock.address().port}`,
+      IMAGES_API_URL: `http://127.0.0.1:${mock.address().port}/v1/images`,
     },
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
@@ -99,9 +99,11 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   assert.ok(ready, `Next.js did not start: ${logs}`);
-  const empty = await fetch(`${base}/api/images?query=gear&extension=PNG`);
+  const query = "memória & energia";
+  const filters = new URLSearchParams({ query, extension: "png" });
+  const empty = await fetch(`${base}/api/images?${filters}`);
   assert.deepEqual(await empty.json(), []);
-  assert.equal(lastQuery.get("query"), "gear");
+  assert.equal(lastQuery.get("query"), query);
   assert.equal(lastQuery.get("extension"), "PNG");
   const invalid = new FormData();
   invalid.set("name", "");

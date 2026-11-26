@@ -30,7 +30,7 @@ Para cadastrar novamente o conjunto em um banco vazio, inicie o backend e execut
 npm run seed:catalog
 ```
 
-O script usa `IMAGES_API_URL` do ambiente ou `http://localhost:8080`. Ele envia nome, palavras-chave e imagem pelo endpoint real, confere os registros e compara os bytes recebidos da API com os arquivos locais.
+O script usa `IMAGES_API_URL` do ambiente do terminal ou `http://localhost:8080/v1/images`. Ele envia nome, palavras-chave e imagem pelo endpoint real, confere os registros e compara os bytes recebidos da API com os arquivos locais.
 
 A rota `/Galeria?demo=1` mostra os mesmos produtos usando arquivos locais, sem gravar dados e sem substituir silenciosamente respostas da API.
 
@@ -43,9 +43,11 @@ A rota `/Galeria?demo=1` mostra os mesmos produtos usando arquivos locais, sem g
 
 ## Backend
 
-A aplicação utiliza o backend Spring Boot `imagemPecasBack` em `http://localhost:8080`. Para alterar o endereço do frontend, copie `.env.example` para `.env.local`, ajuste `IMAGES_API_URL` e reinicie o Next.js.
+A aplicação utiliza o backend Spring Boot `imagemPecasBack`. Na pasta do backend, suba o PostgreSQL com `docker compose up -d db` e inicie o Spring com `.\mvnw.cmd spring-boot:run` no Windows ou `./mvnw spring-boot:run` no Linux/macOS.
 
-As rotas do Next.js intermediam os endpoints existentes:
+Para apontar a galeria para outro servidor, copie `.env.example` para `.env.local`, ajuste `IMAGES_API_URL` e reinicie o Next.js. A configuração aceita o endereço do servidor (`http://localhost:8080`) ou o endpoint completo (`http://localhost:8080/v1/images`), como no projeto do professor.
+
+O navegador chama as rotas do Next.js na mesma origem. O Next.js encaminha as requisições aos endpoints do Spring:
 
 - `GET /api/images` → `GET /v1/images?query=...&extension=...`
 - `POST /api/images` → `POST /v1/images`, multipart com `name`, `tags` e `file`.

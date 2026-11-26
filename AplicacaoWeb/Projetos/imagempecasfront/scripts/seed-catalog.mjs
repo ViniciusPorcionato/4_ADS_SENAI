@@ -1,11 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { getImagesApiUrl } from "../src/lib/images-api-url.mjs";
 
-const base = (process.env.IMAGES_API_URL || "http://localhost:8080").replace(
-  /\/$/,
-  "",
-);
-const endpoint = `${base}/v1/images`;
+const endpoint = getImagesApiUrl();
 const catalog = JSON.parse(
   await readFile(
     new URL("../seed/computer-parts/catalog.json", import.meta.url),
